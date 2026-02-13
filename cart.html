@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cart - Throttle Store</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#000;
+    color:#fff;
+}
+header{
+    background:#111;
+    padding:20px;
+    display:flex;
+    justify-content:space-between;
+}
+.logo{
+    color:red;
+    font-weight:bold;
+}
+.cart-container{
+    padding:40px;
+}
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+th, td{
+    padding:10px;
+    text-align:center;
+    border-bottom:1px solid #333;
+}
+button{
+    background:red;
+    border:none;
+    color:white;
+    padding:5px 10px;
+    cursor:pointer;
+}
+.total{
+    margin-top:20px;
+    font-size:20px;
+    color:red;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">Throttle Store</div>
+<a href="categories.html" style="color:white;">⬅ Back to Categories</a>
+</header>
+
+<div class="cart-container">
+<h2>Your Cart</h2>
+
+<table>
+<thead>
+<tr>
+<th>Product</th>
+<th>Price</th>
+<th>Qty</th>
+<th>Total</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="cartTable">
+</tbody>
+</table>
+
+<div class="total" id="grandTotal"></div>
+
+</div>
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function displayCart() {
+    let table = document.getElementById("cartTable");
+    table.innerHTML = "";
+    let grandTotal = 0;
+
+    cart.forEach((item, index) => {
+        let total = item.price * item.quantity;
+        grandTotal += total;
+
+        let row = `
+        <tr>
+            <td>${item.name}</td>
+            <td>₹${item.price}</td>
+            <td>${item.quantity}</td>
+            <td>₹${total}</td>
+            <td><button onclick="removeItem(${index})">Remove</button></td>
+        </tr>
+        `;
+
+        table.innerHTML += row;
+    });
+
+    document.getElementById("grandTotal").innerText = 
+        "Grand Total: ₹" + grandTotal;
+}
+
+function removeItem(index) {
+    cart.splice(index,1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    displayCart();
+}
+
+displayCart();
+
+</script>
+
+</body>
+</html>
